@@ -2,6 +2,14 @@
 History
 =======
 
+0.8.1 (2026-12-03)
+------------------
+
+* HCP ``EDGE_DATA_SECTION`` files now parse as an edge list instead of a
+  one-key adjacency dict
+* SOP ``EDGE_WEIGHT_SECTION`` drops the leading dimension row, leaving the
+  plain ``dimension x dimension`` matrix
+
 0.8.0 (2026-12-03)
 ------------------
 

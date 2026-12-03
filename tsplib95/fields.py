@@ -263,6 +263,15 @@ class MatrixField(TransformerField):
         row = T.ListT(value=T.NumberT())
         return T.ListT(value=row, sep='\n')
 
+    def parse(self, text):
+        rows = super().parse(text)
+        # SOP files repeat the dimension as a leading one-value row inside
+        # EDGE_WEIGHT_SECTION (e.g. ESC07 starts with a lone "9"); drop it so
+        # ``edge_weights`` is the plain ``dimension x dimension`` matrix.
+        if len(rows) > 1 and len(rows[0]) == 1 and rows[0][0] == len(rows) - 1:
+            return rows[1:]
+        return rows
+
 
 class EdgeDataField(TransformerField):
     """Field for edge data."""
@@ -271,9 +280,13 @@ class EdgeDataField(TransformerField):
 
     @classmethod
     def build_transformer(cls):
-        adj_list = AdjacencyListField.build_transformer()
+        # EDGE_LIST rows are two integers and also satisfy nothing in the
+        # adjacency-list grammar, but the adjacency-list transformer accepts them
+        # loosely (one key, one long value list). Try the stricter edge list first;
+        # ADJ_LIST rows ("u v w ... -1") fail its two-integer size and fall back.
         edge_list = EdgeListField.build_transformer()
-        return T.UnionT(adj_list, edge_list)
+        adj_list = AdjacencyListField.build_transformer()
+        return T.UnionT(edge_list, adj_list)
 
 
 class DepotsField(TransformerField):
