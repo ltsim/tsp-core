@@ -1,10 +1,16 @@
 # -*- coding: utf-8 -*-
 """Console script for tsplib95."""
-import click
-from tabulate import tabulate
 
-from . import loaders
+try:
+    import click
+    from tabulate import tabulate
+except ImportError as exc:  # pragma: no cover - exercised only without the extra
+    raise SystemExit(
+        "the tsplib95 CLI needs the optional dependencies: pip install 'tsp-core[cli]'"
+    ) from exc
+
 from . import exceptions
+from . import loaders
 
 
 DEFAULT_COLUMNS = ['DIMENSION', 'TYPE', 'EDGE_WEIGHT_TYPE', 'EDGE_WEIGHT_FORMAT']  # noqa: E501

@@ -2,6 +2,15 @@
 History
 =======
 
+0.8.0 (2026-12-03)
+------------------
+
+* Move packaging to ``pyproject.toml`` and publish under the ``tsp-core``
+  distribution name (the import package stays ``tsplib95``)
+* Require ``networkx>=3.0``: ``networkx~=2.1`` cannot import on Python 3.10+
+* Make the CLI dependencies (``click``, ``tabulate``) an optional ``cli`` extra
+* Support Python 3.10-3.13
+
 0.7.1 (2020-05-08)
 ------------------
 
