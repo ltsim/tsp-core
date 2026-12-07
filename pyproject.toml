@@ -13,7 +13,7 @@ authors = [
     { name = "Robert Grant", email = "rhgrant10@gmail.com" },
 ]
 maintainers = [
-    { name = "LTSIM", email = "sealtielfreak@yandex.com" },
+    { name = "LTSIM", email = "tsim@cucei.udg.mx" },
 ]
 keywords = ["tsplib95", "tsp", "traveling-salesman", "combinatorial-optimization"]
 classifiers = [
