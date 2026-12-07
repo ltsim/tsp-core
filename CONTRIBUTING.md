@@ -133,12 +133,7 @@ from a laptop. PyPI accepts each version only once.
    $ git push origin v$(uv version --short)
    ```
 
-4. The workflow publishes to TestPyPI first. Try that package, then approve the
-   `pypi` environment in the workflow run:
-
-   ```console
-   $ pip install --index-url https://test.pypi.org/simple/ \
-       --extra-index-url https://pypi.org/simple/ tsp-core
-   ```
+4. Once the build job has passed, approve the `pypi` environment in the
+   workflow run. Nothing is uploaded until then.
 
 The documentation is published separately, on every push to `master`.
