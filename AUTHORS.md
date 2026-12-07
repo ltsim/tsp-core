@@ -1,13 +1,9 @@
-=======
-Credits
-=======
+# Credits
 
-Development Lead
-----------------
+## Development Lead
 
 * Robert Grant <rhgrant10@gmail.com>
 
-Contributors
-------------
+## Contributors
 
 * Michael Ritter <michael.ritter^P@tum.de>

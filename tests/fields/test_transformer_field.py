@@ -1,8 +1,8 @@
-import pytest
 from unittest import mock
 
-from tsplib95 import fields
-from tsplib95 import exceptions
+import pytest
+
+from tsplib import exceptions, fields
 
 
 @pytest.fixture
@@ -20,9 +20,13 @@ def test_field_render_rendering_error(field):
         field.render(42)
 
 
+class _BoomError(Exception):
+    pass
+
+
 def test_field_render_exception(field):
-    field.tf.render.side_effect = Exception()
-    with pytest.raises(Exception):
+    field.tf.render.side_effect = _BoomError()
+    with pytest.raises(_BoomError):
         field.render(42)
 
 
@@ -37,8 +41,8 @@ def test_field_parse_parsing_error(field):
 
 
 def test_field_parse_exception(field):
-    field.tf.parse.side_effect = Exception()
-    with pytest.raises(Exception):
+    field.tf.parse.side_effect = _BoomError()
+    with pytest.raises(_BoomError):
         field.parse(42)
 
 

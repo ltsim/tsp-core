@@ -9,7 +9,7 @@ if "%SPHINXBUILD%" == "" (
 )
 set SOURCEDIR=.
 set BUILDDIR=_build
-set SPHINXPROJ=tsplib95
+set SPHINXPROJ=tsp-core
 
 if "%1" == "" goto help
 

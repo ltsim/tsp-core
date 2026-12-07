@@ -2,14 +2,15 @@ from unittest import mock
 
 import pytest
 
-from tsplib95 import transformers as T
-from tsplib95 import exceptions
+from tsplib import exceptions
+from tsplib import transformers as T
 
 
 @pytest.fixture
 def map_transformer():
     def make(**kwargs):
         return T.MapT(**kwargs)
+
     return make
 
 
@@ -21,11 +22,14 @@ def test_that_it_works(map_transformer):
     assert tf.render(map_) == text
 
 
-@pytest.mark.parametrize('kwargs,correct', [
-    ({}, ('a', 'b:c-d:--e')),
-    ({'kv_sep': '-'}, ('a b:c', 'd:--e')),
-    ({'kv_sep': ':'}, ('a b', 'c-d:--e')),
-])
+@pytest.mark.parametrize(
+    ('kwargs', 'correct'),
+    [
+        ({}, ('a', 'b:c-d:--e')),
+        ({'kv_sep': '-'}, ('a b:c', 'd:--e')),
+        ({'kv_sep': ':'}, ('a b', 'c-d:--e')),
+    ],
+)
 def test_map_transformer_parse_item(map_transformer, kwargs, correct):
     tf = map_transformer(**kwargs)
     assert tf.parse_item('a b:c-d:--e') == correct

@@ -1,6 +1,6 @@
 import pytest
 
-from tsplib95 import fields
+from tsplib import fields
 
 
 @pytest.fixture

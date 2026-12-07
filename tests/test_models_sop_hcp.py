@@ -1,7 +1,6 @@
-# -*- coding: utf-8 -*-
 """Regression tests for HCP edge lists and the SOP matrix prefix."""
 
-from tsplib95 import parse
+from tsplib import parse
 
 HCP = """NAME: c4
 TYPE: HCP

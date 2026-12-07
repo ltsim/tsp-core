@@ -1,10 +1,41 @@
-# -*- coding: utf-8 -*-
+"""Functions for loading TSPLIB problems from files, file objects and text."""
+
+from __future__ import annotations
+
+from typing import IO, TYPE_CHECKING, Any, TypeVar, overload
+
 from deprecated.sphinx import deprecated
 
 from . import models
 
+if TYPE_CHECKING:
+    import os
+    from collections.abc import Callable
 
-def load(filepath, problem_class=None, special=None):
+_P = TypeVar('_P', bound=models.Problem)
+
+
+@overload
+def load(
+    filepath: str | os.PathLike[str] | int,
+    problem_class: None = None,
+    special: Callable[[Any, Any], float] | None = None,
+) -> models.StandardProblem: ...
+
+
+@overload
+def load(
+    filepath: str | os.PathLike[str] | int,
+    problem_class: type[_P],
+    special: Callable[[Any, Any], float] | None = None,
+) -> _P: ...
+
+
+def load(
+    filepath: str | os.PathLike[str] | int,
+    problem_class: type[models.Problem] | None = None,
+    special: Callable[[Any, Any], float] | None = None,
+) -> models.Problem:
     """Load a problem at the given filepath.
 
     :param str filepath: path to a TSPLIB problem file
@@ -13,11 +44,31 @@ def load(filepath, problem_class=None, special=None):
     :return: problem instance
     :rtype: :class:`~Problem`
     """
-    with open(filepath) as f:
+    with open(filepath) as f:  # noqa: PTH123 - open() also accepts file descriptors
         return read(f, special=special, problem_class=problem_class)
 
 
-def read(f, problem_class=None, special=None):
+@overload
+def read(
+    f: IO[str],
+    problem_class: None = None,
+    special: Callable[[Any, Any], float] | None = None,
+) -> models.StandardProblem: ...
+
+
+@overload
+def read(
+    f: IO[str],
+    problem_class: type[_P],
+    special: Callable[[Any, Any], float] | None = None,
+) -> _P: ...
+
+
+def read(
+    f: IO[str],
+    problem_class: type[models.Problem] | None = None,
+    special: Callable[[Any, Any], float] | None = None,
+) -> models.Problem:
     """Read a problem from a file-like object.
 
     :param file f: file-like object
@@ -29,7 +80,27 @@ def read(f, problem_class=None, special=None):
     return parse(f.read(), special=special, problem_class=problem_class)
 
 
-def parse(text, problem_class=None, special=None):
+@overload
+def parse(
+    text: str,
+    problem_class: None = None,
+    special: Callable[[Any, Any], float] | None = None,
+) -> models.StandardProblem: ...
+
+
+@overload
+def parse(
+    text: str,
+    problem_class: type[_P],
+    special: Callable[[Any, Any], float] | None = None,
+) -> _P: ...
+
+
+def parse(
+    text: str,
+    problem_class: type[models.Problem] | None = None,
+    special: Callable[[Any, Any], float] | None = None,
+) -> models.Problem:
     """Load a problem from raw text.
 
     :param str text: text of a TSPLIB problem
@@ -38,8 +109,8 @@ def parse(text, problem_class=None, special=None):
     :return: problem instance
     :rtype: :class:`~Problem`
     """
-    Problem = problem_class or models.StandardProblem
-    return Problem.parse(text, special=special)
+    problem_cls = problem_class or models.StandardProblem
+    return problem_cls.parse(text, special=special)
 
 
 ###############################################################################
@@ -51,9 +122,12 @@ def parse(text, problem_class=None, special=None):
 
 @deprecated(
     version='7.0.0',
-    reason='Will be removed in newer versions. Use `tsplib95.load` instead.'
+    reason='Will be removed in newer versions. Use `tsplib.load` instead.',
 )
-def load_problem(filepath, special=None):
+def load_problem(
+    filepath: str | os.PathLike[str] | int,
+    special: Callable[[Any, Any], float] | None = None,
+) -> models.StandardProblem:
     """Load a problem at the given filepath.
 
     :param str filepath: path to a TSPLIB problem file
@@ -66,23 +140,27 @@ def load_problem(filepath, special=None):
 
 @deprecated(
     version='7.0.0',
-    reason='Will be removed in newer versions. Use `tsplib95.load` instead.'
+    reason='Will be removed in newer versions. Use `tsplib.load` instead.',
 )
-def load_solution(filepath):
+def load_solution(
+    filepath: str | os.PathLike[str] | int,
+) -> models.StandardProblem:
     """Load a solution at the given filepath.
 
     :param str filepath: path to a TSPLIB solution file
     :return: solution instance
-    :rtype: :class:`~Solution`
+    :rtype: :class:`~tsplib.models.StandardProblem`
     """
     return load(filepath)
 
 
 @deprecated(
     version='7.0.0',
-    reason='Will be removed in newer versions. Use `tsplib95.load` instead.'
+    reason='Will be removed in newer versions. Use `tsplib.load` instead.',
 )
-def load_unknown(filepath):
+def load_unknown(
+    filepath: str | os.PathLike[str] | int,
+) -> models.StandardProblem:
     """Load any TSPLIB file.
 
     This is particularly useful when you do not know in advance
@@ -96,9 +174,11 @@ def load_unknown(filepath):
 
 @deprecated(
     version='7.0.0',
-    reason='Will be removed in newer versions. Use `tsplib95.parse` instead.'
+    reason='Will be removed in newer versions. Use `tsplib.parse` instead.',
 )
-def load_problem_fromstring(text, special=None):
+def load_problem_fromstring(
+    text: str, special: Callable[[Any, Any], float] | None = None
+) -> models.StandardProblem:
     """Load a problem from raw text.
 
     :param str text: text of a TSPLIB problem
@@ -111,23 +191,23 @@ def load_problem_fromstring(text, special=None):
 
 @deprecated(
     version='7.0.0',
-    reason='Will be removed in newer versions. Use `tsplib95.parse` instead.'
+    reason='Will be removed in newer versions. Use `tsplib.parse` instead.',
 )
-def load_solution_fromstring(text):
+def load_solution_fromstring(text: str) -> models.StandardProblem:
     """Load a solution from raw text.
 
     :param str text: text of a TSPLIB solution
     :return: solution instance
-    :rtype: :class:`~Solution`
+    :rtype: :class:`~tsplib.models.StandardProblem`
     """
     return parse(text)
 
 
 @deprecated(
     version='7.0.0',
-    reason='Will be removed in newer versions. Use `tsplib95.parse` instead.'
+    reason='Will be removed in newer versions. Use `tsplib.parse` instead.',
 )
-def load_unknown_fromstring(text):
+def load_unknown_fromstring(text: str) -> models.StandardProblem:
     """Load any problem/solution from raw text.
 
     This is particularly useful when you do not know in advance

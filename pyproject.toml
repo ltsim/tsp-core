@@ -1,14 +1,15 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["uv_build>=0.12.10,<0.13"]
+build-backend = "uv_build"
 
 [project]
 name = "tsp-core"
 version = "0.8.1"
 description = "TSPLIB95 reader/writer: read, write and convert TSPLIB95 problem files"
-readme = "README.rst"
+readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+license-files = ["LICENSE", "AUTHORS.md"]
 authors = [
     { name = "Robert Grant", email = "rhgrant10@gmail.com" },
 ]
@@ -20,9 +21,14 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Education",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering :: Mathematics",
 ]
 dependencies = [
@@ -34,14 +40,88 @@ dependencies = [
 cli = ["click>=8.0", "tabulate>=0.9"]
 
 [project.scripts]
-tsplib95 = "tsplib95.cli:cli"
+tsplib95 = "tsplib.cli:cli"
 
 [project.urls]
 Homepage = "https://github.com/ltsim/tsp-core"
+Documentation = "https://ltsim.github.io/tsp-core/"
 Original = "https://github.com/rhgrant10/tsplib95"
 
-[tool.setuptools]
-packages = ["tsplib95"]
+[tool.uv.build-backend]
+module-name = "tsplib"
+source-include = [
+    "CONTRIBUTING.md",
+    "HISTORY.md",
+    "docs/**",
+    "tests/**",
+]
+source-exclude = ["docs/_build/**"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    # same as the cli extra, so that tests and mypy see cli.py's imports
+    "click>=8.0",
+    "tabulate>=0.9",
+    "coverage>=7",
+    "pytest>=8",
+    "mypy==2.4.1",
+    "ruff==0.17.6",
+    "types-Deprecated",
+    "types-networkx",
+    "types-tabulate",
+]
+docs = [
+    "myst-parser>=4.0.1",
+    "sphinx>=7",
+]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src/tsplib"]
+mypy_path = "src"
+strict = true
+warn_unreachable = true
+enable_error_code = [
+    "ignore-without-code",
+    "redundant-expr",
+    "truthy-bool",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 79
+extend-exclude = ["archives", "docs"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "ANN401",  # Any is intended for **data, **options and field descriptors
+    "COM812",  # conflicts with the formatter
+    "CPY001",  # no per-file copyright headers; see LICENSE
+    "FIX002",  # inherited TODO comments
+    "N812",  # F and T are the established aliases for fields and transformers
+    "TD002",  # inherited TODOs have no author
+    "TD003",  # inherited TODOs have no issue link
+]
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "ANN", "D",  # tests are not part of the typed, documented surface
+    "INP001",  # test folders are not packages
+    "N802", "N803", "N806",  # names mirror the objects under test
+    "PLR0913", "PLR0917",  # parametrized tests take many arguments
+    "PLR2004", "S101",  # literal values and assert are the point
+    "SLF001",  # tests inspect internals
+]
+
+[tool.ruff.format]
+quote-style = "single"

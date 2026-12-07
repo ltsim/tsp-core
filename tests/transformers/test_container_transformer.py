@@ -2,8 +2,8 @@ from unittest import mock
 
 import pytest
 
-from tsplib95 import transformers as T
-from tsplib95 import exceptions as E
+from tsplib import exceptions as E
+from tsplib import transformers as T
 
 
 @pytest.fixture
@@ -13,27 +13,34 @@ def container_tf():
         tf.pack = list
         tf.unpack = list
         return tf
+
     return make
 
 
-@pytest.mark.parametrize('kwargs,correct', [
-    ({'sep': ':'}, ['a b', 'c-d', '--', 'e']),
-    ({'sep': '-'}, ['a b:c', 'd:', ':e']),
-    ({'sep': '-', 'filter_empty': False}, ['a b:c', 'd:', '', ':e']),
-    ({'sep': ':', 'terminal': 'e'}, ['a b', 'c-d', '--']),
-    ({'sep': ':', 'size': 3, 'terminal': 'e'}, ['a b', 'c-d', '--']),
-    ({'sep': ':', 'size': 4}, ['a b', 'c-d', '--', 'e']),
-])
+@pytest.mark.parametrize(
+    ('kwargs', 'correct'),
+    [
+        ({'sep': ':'}, ['a b', 'c-d', '--', 'e']),
+        ({'sep': '-'}, ['a b:c', 'd:', ':e']),
+        ({'sep': '-', 'filter_empty': False}, ['a b:c', 'd:', '', ':e']),
+        ({'sep': ':', 'terminal': 'e'}, ['a b', 'c-d', '--']),
+        ({'sep': ':', 'size': 3, 'terminal': 'e'}, ['a b', 'c-d', '--']),
+        ({'sep': ':', 'size': 4}, ['a b', 'c-d', '--', 'e']),
+    ],
+)
 def test_container_tf_parse(container_tf, kwargs, correct):
     tf = container_tf(**kwargs)
     result = tf.parse('a b:c-d:--:e')
     assert result == correct
 
 
-@pytest.mark.parametrize('text', [
-    'a b',
-    'a b c d',
-])
+@pytest.mark.parametrize(
+    'text',
+    [
+        'a b',
+        'a b c d',
+    ],
+)
 def test_container_tf_parse_wrong_size(container_tf, text):
     tf = container_tf(size=3)
     with pytest.raises(E.ParsingError):
@@ -57,10 +64,13 @@ def test_container_tf_parse_near_middle_terminal(container_tf):
     assert tf.parse('a -1b -1') == ['a', '-1b']
 
 
-@pytest.mark.parametrize('kwargs,text', [
-    ({}, 'a b c'),
-    ({'terminal': '-1'}, 'a b c -1'),
-])
+@pytest.mark.parametrize(
+    ('kwargs', 'text'),
+    [
+        ({}, 'a b c'),
+        ({'terminal': '-1'}, 'a b c -1'),
+    ],
+)
 def test_container_tf_render(container_tf, kwargs, text):
     tf = container_tf(**kwargs)
     assert tf.render(['a', 'b', 'c']) == text

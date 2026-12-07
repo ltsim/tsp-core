@@ -1,13 +1,13 @@
 import pytest
 
-from tsplib95 import transformers as T
+from tsplib import transformers as T
 
 
 @pytest.fixture
 def list_transformer():
     def make(**kwargs):
-        tf = T.ListT(**kwargs)
-        return tf
+        return T.ListT(**kwargs)
+
     return make
 
 
@@ -19,19 +19,25 @@ def test_that_it_works(list_transformer):
     assert tf.render(items) == text
 
 
-@pytest.mark.parametrize('items,container', [
-    ('abc', ['a', 'b', 'c']),
-    ('', []),
-])
+@pytest.mark.parametrize(
+    ('items', 'container'),
+    [
+        ('abc', ['a', 'b', 'c']),
+        ('', []),
+    ],
+)
 def test_list_transformer_pack(list_transformer, items, container):
     tf = list_transformer()
     assert tf.pack(items) == container
 
 
-@pytest.mark.parametrize('items,container', [
-    ('abc', ['a', 'b', 'c']),
-    ('', []),
-])
-def test_list_transformer_unpack(list_transformer, items, container):
+@pytest.mark.parametrize(
+    'container',
+    [
+        ['a', 'b', 'c'],
+        [],
+    ],
+)
+def test_list_transformer_unpack(list_transformer, container):
     tf = list_transformer()
     assert tf.unpack(container) == container

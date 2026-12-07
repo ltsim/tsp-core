@@ -1,5 +1,13 @@
-# -*- coding: utf-8 -*-
+"""Square and triangular matrices of numbers."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from . import utils
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 
 class Matrix:
@@ -13,15 +21,22 @@ class Matrix:
     :param int min_index: the minimum index
     """
 
-    def __init__(self, numbers, size, min_index=0):
-        self.numbers = list(numbers)
+    def __init__(
+        self,
+        numbers: Iterable[float],
+        size: int,
+        min_index: int = 0,
+    ) -> None:
+        """Create a matrix from its elements, size and minimum index."""
+        self.numbers: list[float] = list(numbers)
         self.size = size
         self.min_index = min_index
 
-    def __getitem__(self, key):
+    def __getitem__(self, key: tuple[int, int]) -> float:
+        """Return the element at the given (row, column) key."""
         return self.value_at(*key)
 
-    def value_at(self, i, j):
+    def value_at(self, i: int, j: int) -> float:
         """Get the element at row *i* and column *j*.
 
         :param int i: row
@@ -31,11 +46,12 @@ class Matrix:
         i -= self.min_index
         j -= self.min_index
         if not self.is_valid_row_column(i, j):
-            raise IndexError(f'({i}, {j}) is out of bonuds')
+            msg = f'({i}, {j}) is out of bonuds'
+            raise IndexError(msg)
         index = self.get_index(i, j)
         return self.numbers[index]
 
-    def is_valid_row_column(self, i, j):
+    def is_valid_row_column(self, i: int, j: int) -> bool:
         """Return True if (i,j) is a row and column within the matrix.
 
         :param int i: row
@@ -45,7 +61,7 @@ class Matrix:
         """
         return 0 <= i < self.size and 0 <= j < self.size
 
-    def get_index(self, i, j):
+    def get_index(self, i: int, j: int) -> int:
         """Return the linear index for the element at (i,j).
 
         :param int i: row
@@ -53,7 +69,7 @@ class Matrix:
         :return: linear index for element (i,j)
         :rtype: int
         """
-        raise NotImplementedError()
+        raise NotImplementedError
 
 
 class FullMatrix(Matrix):
@@ -64,7 +80,8 @@ class FullMatrix(Matrix):
     :param int min_index: the minimum index
     """
 
-    def get_index(self, i, j):
+    def get_index(self, i: int, j: int) -> int:
+        """Return the linear index for the element at (i,j)."""
         return i * self.size + j
 
 
@@ -79,7 +96,14 @@ class HalfMatrix(Matrix):
     #: True if the half-matrix includes the diagonal
     has_diagonal = True
 
-    def value_at(self, i, j):
+    if TYPE_CHECKING:
+
+        def _fix_indices(self, i: int, j: int) -> tuple[int, int]:
+            """Map (i,j) onto the stored triangle; defined by subclasses."""
+            ...
+
+    def value_at(self, i: int, j: int) -> float:
+        """Get the element at row *i* and column *j*."""
         if i == j and not self.has_diagonal:
             return 0
         i, j = self._fix_indices(i, j)
@@ -96,13 +120,15 @@ class UpperDiagRow(HalfMatrix):
 
     has_diagonal = True
 
-    def _fix_indices(self, i, j):
+    def _fix_indices(self, i: int, j: int) -> tuple[int, int]:
+        """Map (i,j) onto the stored upper triangle."""
         i, j = (j, i) if i > j else (i, j)
         if not self.has_diagonal:
             j -= 1
         return i, j
 
-    def get_index(self, i, j):
+    def get_index(self, i: int, j: int) -> int:
+        """Return the linear index for the element at (i,j)."""
         n = self.size - int(not self.has_diagonal)
         return utils.integer_sum(n, n - i) + (j - i)
 
@@ -117,13 +143,15 @@ class LowerDiagRow(HalfMatrix):
 
     has_diagonal = True
 
-    def _fix_indices(self, i, j):
+    def _fix_indices(self, i: int, j: int) -> tuple[int, int]:
+        """Map (i,j) onto the stored lower triangle."""
         i, j = (j, i) if i < j else (i, j)
         if not self.has_diagonal:
             i -= 1
         return i, j
 
-    def get_index(self, i, j):
+    def get_index(self, i: int, j: int) -> int:
+        """Return the linear index for the element at (i,j)."""
         return utils.integer_sum(i) + j
 
 
@@ -150,22 +178,22 @@ class LowerRow(LowerDiagRow):
 
 
 class UpperCol(LowerRow):
-    pass
+    """Upper-triangular matrix stored by column, without the diagonal."""
 
 
 class LowerCol(UpperRow):
-    pass
+    """Lower-triangular matrix stored by column, without the diagonal."""
 
 
 class UpperDiagCol(LowerDiagRow):
-    pass
+    """Upper-triangular matrix stored by column, with the diagonal."""
 
 
 class LowerDiagCol(UpperDiagRow):
-    pass
+    """Lower-triangular matrix stored by column, with the diagonal."""
 
 
-TYPES = {
+TYPES: dict[str, type[Matrix]] = {
     'FULL_MATRIX': FullMatrix,
     'UPPER_DIAG_ROW': UpperDiagRow,
     'UPPER_ROW': UpperRow,

@@ -1,6 +1,6 @@
 import pytest
 
-from tsplib95 import fields
+from tsplib import fields
 
 
 @pytest.fixture
@@ -10,13 +10,7 @@ def adj_list_field():
 
 @pytest.fixture
 def text():
-    return '\n'.join([
-        '0 1 2 3 -1',
-        '1 0 2 3 -1',
-        '2 0 1 3 -1',
-        '3 0 1 2 -1',
-        '-1',
-    ])
+    return '0 1 2 3 -1\n1 0 2 3 -1\n2 0 1 3 -1\n3 0 1 2 -1\n-1'
 
 
 @pytest.fixture

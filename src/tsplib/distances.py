@@ -1,22 +1,32 @@
-# -*- coding: utf-8 -*-
+"""Distance functions for the TSPLIB problem types."""
+
+from __future__ import annotations
+
 import functools
 import math
+from typing import TYPE_CHECKING
 
 from . import utils
 
+if TYPE_CHECKING:
+    from collections.abc import Callable, Sequence
 
 __all__ = [
     'TYPES',
     'euclidean',
+    'geographical',
     'manhattan',
     'maximum',
-    'geographical',
     'pseudo_euclidean',
     'xray',
 ]
 
 
-def euclidean(start, end, round=utils.nint):
+def euclidean(
+    start: Sequence[float],
+    end: Sequence[float],
+    round: Callable[[float], float] = utils.nint,  # noqa: A002  # public keyword
+) -> float:
     """Return the Euclidean distance between start and end.
 
     This is capable of performing distance calculations for EUC_2D and
@@ -29,7 +39,8 @@ def euclidean(start, end, round=utils.nint):
     :return: rounded distance
     """
     if len(start) != len(end):
-        raise ValueError('dimension mismatch between start and end')
+        msg = 'dimension mismatch between start and end'
+        raise ValueError(msg)
 
     square_distance = sum(d * d for d in utils.deltas(start, end))
     distance = math.sqrt(square_distance)
@@ -37,7 +48,11 @@ def euclidean(start, end, round=utils.nint):
     return round(distance)
 
 
-def manhattan(start, end, round=utils.nint):
+def manhattan(
+    start: Sequence[float],
+    end: Sequence[float],
+    round: Callable[[float], float] = utils.nint,  # noqa: A002  # public keyword
+) -> float:
     """Return the Manhattan distance between start and end.
 
     This is capable of performing distance calculations for MAN_2D and
@@ -49,14 +64,19 @@ def manhattan(start, end, round=utils.nint):
     :return: rounded distance
     """
     if len(start) != len(end):
-        raise ValueError('dimension mismatch between start and end')
+        msg = 'dimension mismatch between start and end'
+        raise ValueError(msg)
 
     distance = sum(abs(d) for d in utils.deltas(start, end))
 
     return round(distance)
 
 
-def maximum(start, end, round=utils.nint):
+def maximum(
+    start: Sequence[float],
+    end: Sequence[float],
+    round: Callable[[float], float] = utils.nint,  # noqa: A002  # public keyword
+) -> float:
     """Return the Maximum distance between start and end.
 
     This is capable of performing distance calculations for MAX_2D and
@@ -68,14 +88,20 @@ def maximum(start, end, round=utils.nint):
     :return: rounded distance
     """
     if len(start) != len(end):
-        raise ValueError('dimension mismatch between start and end')
+        msg = 'dimension mismatch between start and end'
+        raise ValueError(msg)
 
     distance = max(abs(d) for d in utils.deltas(start, end))
 
     return round(distance)
 
 
-def geographical(start, end, round=utils.nint, radius=6378.388):
+def geographical(
+    start: Sequence[float],
+    end: Sequence[float],
+    round: Callable[[float], float] = utils.nint,  # noqa: A002, ARG001  # public keyword
+    radius: float = 6378.388,
+) -> float:
     """Return the geographical distance between start and end.
 
     This is capable of performing distance calculations for GEO problems.
@@ -87,20 +113,25 @@ def geographical(start, end, round=utils.nint, radius=6378.388):
     :return: rounded distance
     """
     if len(start) != len(end):
-        raise ValueError('dimension mismatch between start and end')
+        msg = 'dimension mismatch between start and end'
+        raise ValueError(msg)
 
-    start = utils.RadianGeo(start)
-    end = utils.RadianGeo(end)
+    start_geo = utils.RadianGeo(start)
+    end_geo = utils.RadianGeo(end)
 
-    q1 = math.cos(start.lng - end.lng)
-    q2 = math.cos(start.lat - end.lat)
-    q3 = math.cos(start.lat + end.lat)
+    q1 = math.cos(start_geo.lng - end_geo.lng)
+    q2 = math.cos(start_geo.lat - end_geo.lat)
+    q3 = math.cos(start_geo.lat + end_geo.lat)
     distance = radius * math.acos(0.5 * ((1 + q1) * q2 - (1 - q1) * q3)) + 1
 
     return int(distance)
 
 
-def pseudo_euclidean(start, end, round=utils.nint):
+def pseudo_euclidean(
+    start: Sequence[float],
+    end: Sequence[float],
+    round: Callable[[float], float] = utils.nint,  # noqa: A002  # public keyword
+) -> float:
     """Return the pseudo-Euclidean distance between start and end.
 
     This is capable of performing distance calculations for ATT problems.
@@ -111,7 +142,8 @@ def pseudo_euclidean(start, end, round=utils.nint):
     :return: rounded distance
     """
     if len(start) != len(end):
-        raise ValueError('dimension mismatch between start and end')
+        msg = 'dimension mismatch between start and end'
+        raise ValueError(msg)
 
     square_sum = sum(d * d for d in utils.deltas(start, end))
     value = math.sqrt(square_sum / 10)
@@ -123,7 +155,14 @@ def pseudo_euclidean(start, end, round=utils.nint):
     return distance
 
 
-def xray(start, end, sx=1.0, sy=1.0, sz=1.0, round=utils.nint):
+def xray(  # noqa: PLR0913, PLR0917  # signature is part of the public API
+    start: Sequence[float],
+    end: Sequence[float],
+    sx: float = 1.0,
+    sy: float = 1.0,
+    sz: float = 1.0,
+    round: Callable[[float], float] = utils.nint,  # noqa: A002  # public keyword
+) -> float:
     """Return x-ray crystallography distance.
 
     This is capable of performing distance calculations for xray
@@ -138,8 +177,10 @@ def xray(start, end, sx=1.0, sy=1.0, sz=1.0, round=utils.nint):
     :param float sz: z motor speed
     :return: distance
     """
-    if len(start) != len(end) or len(start) != 3:
-        raise ValueError('start and end must be 3-dimensional')
+    dimensions = 3
+    if len(start) != len(end) or len(start) != dimensions:
+        msg = 'start and end must be 3-dimensional'
+        raise ValueError(msg)
 
     dx = abs(start[0] - end[0])
     dx = min(dx, abs(dx - 360))
@@ -151,7 +192,7 @@ def xray(start, end, sx=1.0, sy=1.0, sz=1.0, round=utils.nint):
 
 
 #: Map of distance function types to distance functions
-TYPES = {
+TYPES: dict[str, Callable[[Sequence[float], Sequence[float]], float]] = {
     'EUC_2D': euclidean,
     'EUC_3D': euclidean,
     'MAX_2D': maximum,
