@@ -1638,6 +1638,11 @@ docs = [
     { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
     { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
 ]
+test = [
+    { name = "click" },
+    { name = "pytest" },
+    { name = "tabulate" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -1663,6 +1668,11 @@ dev = [
 docs = [
     { name = "myst-parser", specifier = ">=4.0.1" },
     { name = "sphinx", specifier = ">=7" },
+]
+test = [
+    { name = "click", specifier = ">=8.0" },
+    { name = "pytest", specifier = ">=8" },
+    { name = "tabulate", specifier = ">=0.9" },
 ]
 
 [[package]]

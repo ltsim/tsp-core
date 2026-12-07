@@ -1,11 +1,11 @@
 # tsp-core
 
-[![CI](https://github.com/ltsim/tsp-core/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/ltsim/tsp-core/actions/workflows/ci.yml)
-[![Docs](https://github.com/ltsim/tsp-core/actions/workflows/docs.yml/badge.svg?branch=master)](https://ltsim.github.io/tsp-core/)
-[![Python 3.10-3.15](https://img.shields.io/badge/python-3.10--3.15-blue)](https://github.com/ltsim/tsp-core/blob/master/pyproject.toml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/ltsim/tsp-core/blob/master/LICENSE)
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![Checked with mypy: strict](https://img.shields.io/badge/mypy-strict-blue)](https://mypy-lang.org/)
+[![CI](https://img.shields.io/github/actions/workflow/status/ltsim/tsp-core/ci.yml?branch=master&label=CI&style=flat-square)](https://github.com/ltsim/tsp-core/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/github/actions/workflow/status/ltsim/tsp-core/docs.yml?branch=master&label=Docs&style=flat-square)](https://ltsim.github.io/tsp-core/)
+[![Python 3.10-3.15](https://img.shields.io/badge/python-3.10--3.15-blue?style=flat-square)](https://github.com/ltsim/tsp-core/blob/master/pyproject.toml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](https://github.com/ltsim/tsp-core/blob/master/LICENSE.md)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json&style=flat-square)](https://github.com/astral-sh/ruff)
+[![Checked with mypy: strict](https://img.shields.io/badge/mypy-strict-blue?style=flat-square)](https://mypy-lang.org/)
 
 Read, write and convert TSPLIB95 files in Python.
 
@@ -33,7 +33,7 @@ program is `tsplib95`.
 
 ## Installation
 
-Python 3.10 or newer. tsp-core is not on PyPI; `pip install tsplib95` would
+Python 3.10 or newer, on CPython or PyPy (3.10 and 3.11). tsp-core is not on PyPI; `pip install tsplib95` would
 install the original project instead.
 
 ```console
@@ -128,4 +128,4 @@ the documentation.
 ## Credits and license
 
 Written by Robert Grant and [contributors](https://github.com/ltsim/tsp-core/blob/master/AUTHORS.md).
-Released under the [Apache License 2.0](https://github.com/ltsim/tsp-core/blob/master/LICENSE).
+Released under the [Apache License 2.0](https://github.com/ltsim/tsp-core/blob/master/LICENSE.md).

@@ -14,7 +14,7 @@
   empties an existing file
 * Ship type annotations (`py.typed`); the package passes strict Mypy
 * Move the sources to `src/` and the project to uv
-* Declare support for Python 3.10-3.15
+* Declare support for Python 3.10-3.15 and PyPy 3.10-3.11
 * **Breaking:** the import package is now `tsplib` (`import tsplib`); the
   command is still `tsplib95`
 * The project is now called `tsp-core` in the README and documentation

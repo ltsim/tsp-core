@@ -60,7 +60,7 @@ test: ## run tests with the default Python
 	uv run pytest
 
 test-all: ## run tests on every supported Python version
-	for v in 3.10 3.11 3.12 3.13 3.14 3.15; do uv run --isolated --python $$v pytest || exit 1; done
+	for v in 3.10 3.11 3.12 3.13 3.14 3.15 pypy3.10 pypy3.11; do uv run --isolated --python $$v --no-default-groups --group test pytest || exit 1; done
 
 coverage: ## check code coverage
 	uv run coverage run --source tsplib -m pytest
