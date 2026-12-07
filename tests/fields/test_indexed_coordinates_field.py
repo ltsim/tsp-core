@@ -1,17 +1,17 @@
-import pytest
 import textwrap
 
-from tsplib95 import exceptions
-from tsplib95 import fields
+import pytest
+
+from tsplib import exceptions, fields
 
 
 def test_field_parse():
     f = fields.IndexedCoordinatesField('foo')
-    text = textwrap.dedent('''
+    text = textwrap.dedent("""
         0 0 0
         1 3 4
         2 -1 0.5
-    ''')
+    """)
     assert f.parse(text) == {
         0: [0.0, 0.0],
         1: [3.0, 4.0],
@@ -26,11 +26,14 @@ def test_field_render():
         1: [3.0, 4.0],
         2: [-1.0, 0.5],
     }
-    assert f.render(value) == textwrap.dedent('''
+    assert (
+        f.render(value)
+        == textwrap.dedent("""
         0 0.0 0.0
         1 3.0 4.0
         2 -1.0 0.5
-    ''').strip()
+    """).strip()
+    )
 
 
 @pytest.fixture
@@ -50,24 +53,28 @@ def value(request):
             0: [0.0, 0.0],
             1: [3.0, 4.0, 5.0],
             2: [-1.0, 0.5],
-        }
+        },
     }[request.param]
 
 
-@pytest.mark.parametrize('value,dimensions,error', [
-    (2, None, None),
-    (2, 2, None),
-    (2, 3, exceptions.ValidationError),
-    (2, (2, 3), None),
-    (3, None, None),
-    (3, 2, exceptions.ValidationError),
-    (3, 3, None),
-    (3, (2, 3), None),
-    ((2, 3), None, None),
-    ((2, 3), 2, exceptions.ValidationError),
-    ((2, 3), 3, exceptions.ValidationError),
-    ((2, 3), (2, 3), exceptions.ValidationError),
-], indirect=['value'])
+@pytest.mark.parametrize(
+    ('value', 'dimensions', 'error'),
+    [
+        (2, None, None),
+        (2, 2, None),
+        (2, 3, exceptions.ValidationError),
+        (2, (2, 3), None),
+        (3, None, None),
+        (3, 2, exceptions.ValidationError),
+        (3, 3, None),
+        (3, (2, 3), None),
+        ((2, 3), None, None),
+        ((2, 3), 2, exceptions.ValidationError),
+        ((2, 3), 3, exceptions.ValidationError),
+        ((2, 3), (2, 3), exceptions.ValidationError),
+    ],
+    indirect=['value'],
+)
 def test_dimensionality_validation(value, dimensions, error):
     f = fields.IndexedCoordinatesField('foo', dimensions=dimensions)
     if error is None:

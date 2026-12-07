@@ -1,7 +1,8 @@
-import pytest
 import textwrap
 
-from tsplib95 import fields
+import pytest
+
+from tsplib import fields
 
 
 @pytest.fixture
@@ -10,11 +11,11 @@ def f():
 
 
 def test_field_parse(f):
-    text = textwrap.dedent('''
+    text = textwrap.dedent("""
         0 0 0
         1 3 4
         2 -1 5
-    ''')
+    """)
     assert f.parse(text) == [
         [0, 0.0, 0.0],
         [1, 3.0, 4.0],
@@ -28,11 +29,14 @@ def test_field_render(f):
         [1, 3.0, 4.0],
         [2, -1.0, 5.0],
     ]
-    assert f.render(value) == textwrap.dedent('''
+    assert (
+        f.render(value)
+        == textwrap.dedent("""
         0 0.0 0.0
         1 3.0 4.0
         2 -1.0 5.0
-    ''').strip()
+    """).strip()
+    )
 
 
 @pytest.fixture
@@ -52,5 +56,5 @@ def value(request):
             0: [0.0, 0.0],
             1: [3.0, 4.0, 5.0],
             2: [-1.0, 0.5],
-        }
+        },
     }[request.param]

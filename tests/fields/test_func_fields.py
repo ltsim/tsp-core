@@ -1,7 +1,6 @@
 import pytest
 
-from tsplib95 import fields
-
+from tsplib import fields
 
 cases = [
     (fields.IntegerField, '42', 42),
@@ -12,11 +11,11 @@ cases = [
 ]
 
 
-@pytest.mark.parametrize('field,text,value', cases)
+@pytest.mark.parametrize(('field', 'text', 'value'), cases)
 def test_func_field_parse(field, text, value):
     assert field('foo').parse(text) == value
 
 
-@pytest.mark.parametrize('field,text,value', cases)
+@pytest.mark.parametrize(('field', 'text', 'value'), cases)
 def test_func_field_render(field, text, value):
     assert field('foo').render(value) == text
