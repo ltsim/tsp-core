@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [master]
   pull_request:
 
 permissions:
@@ -25,8 +26,6 @@ jobs:
       matrix:
         python:
           ['3.10', '3.11', '3.12', '3.13', '3.14', '3.15', 'pypy3.10', 'pypy3.11']
-    # 3.15 is still a pre-release: report it without failing the run
-    continue-on-error: ${{ matrix.python == '3.15' }}
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2

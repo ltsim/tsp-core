@@ -7,16 +7,16 @@ requires Python 3.10 or newer.
 `pip install tsplib95` installs the original upstream project, not this fork.
 ```
 
-## From GitHub
+## From PyPI
 
 ```console
-$ pip install git+https://github.com/ltsim/tsp-core
+$ pip install tsp-core
 ```
 
 The `tsplib95` command-line program needs the `cli` extra:
 
 ```console
-$ pip install "tsp-core[cli] @ git+https://github.com/ltsim/tsp-core"
+$ pip install "tsp-core[cli]"
 ```
 
 ## From sources

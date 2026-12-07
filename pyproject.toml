@@ -1,17 +1,17 @@
 [build-system]
-requires = ["uv_build>=0.12.10,<0.13"]
+requires = ["uv_build>=0.12.10,<0.14"]
 build-backend = "uv_build"
 
 [project]
 name = "tsp-core"
-version = "0.8.1"
+version = "0.8.2"
 description = "TSPLIB95 reader/writer: read, write and convert TSPLIB95 problem files"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE.md", "AUTHORS.md"]
 authors = [
-    { name = "Robert Grant", email = "rhgrant10@gmail.com" },
+    { name = "Robert Grant" },
 ]
 maintainers = [
     { name = "LTSIM", email = "tsim@cucei.udg.mx" },
@@ -47,6 +47,7 @@ tsplib95 = "tsplib.cli:cli"
 [project.urls]
 Homepage = "https://github.com/ltsim/tsp-core"
 Documentation = "https://ltsim.github.io/tsp-core/"
+Changelog = "https://github.com/ltsim/tsp-core/blob/master/HISTORY.md"
 Original = "https://github.com/rhgrant10/tsplib95"
 
 [tool.uv.build-backend]
