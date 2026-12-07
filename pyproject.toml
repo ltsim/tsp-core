@@ -9,7 +9,7 @@ description = "TSPLIB95 reader/writer: read, write and convert TSPLIB95 problem 
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
-license-files = ["LICENSE", "AUTHORS.md"]
+license-files = ["LICENSE.md", "AUTHORS.md"]
 authors = [
     { name = "Robert Grant", email = "rhgrant10@gmail.com" },
 ]
