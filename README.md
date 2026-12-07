@@ -98,34 +98,6 @@ EOF
 
 Use `problem.save(path)` to write a file.
 
-## Command line
-
-```console
-$ tsplib95 summarize archives/problems/tsp/berlin52.tsp archives/problems/tsp/gr17.tsp
-```
-
-This prints one row per file with its dimension, type and weight settings.
-Choose other columns with `-c`; see the
-[command-line guide](https://ltsim.github.io/tsp-core/pages/cli.html).
-
-## What it supports
-
-| | |
-|---|---|
-| Problem types | TSP, ATSP, SOP, HCP, CVRP, and TOUR files |
-| Weight types | `EXPLICIT`, `EUC_2D`, `EUC_3D`, `MAX_2D`, `MAX_3D`, `MAN_2D`, `MAN_3D`, `CEIL_2D`, `GEO`, `ATT`, `XRAY1`, `XRAY2`, `SPECIAL` |
-| Matrix layouts | full, and upper or lower triangle by row or column, with or without the diagonal |
-
-## Before you rely on it
-
-- A problem with no coordinates, display data, edge data or demands (typical
-  for explicit matrices) numbers its nodes from 0, while tour files count from
-  1. `trace_tours` can then fail or return a wrong length.
-- Unknown keywords are not rejected: they become part of the previous value.
-
-The [limitations page](https://ltsim.github.io/tsp-core/pages/limitations.html)
-has the full list.
-
 ## Documentation
 
 <https://ltsim.github.io/tsp-core/>: quickstart, guides, the format reference,
