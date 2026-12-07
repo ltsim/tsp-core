@@ -75,9 +75,6 @@ docs: ## generate Sphinx HTML documentation, including API docs
 doctest: ## run the examples in the documentation
 	uv run --group docs sphinx-build -W --keep-going -b doctest docs docs/_build/doctest
 
-release: dist ## package and upload a release
-	uv publish
-
 dist: clean ## builds source and wheel package
 	uv build
 	ls -l dist

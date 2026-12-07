@@ -110,18 +110,35 @@ To run a subset of tests:
 $ uv run pytest tests/test_models.py
 ```
 
-## Deploying
+## Releasing
 
-A reminder for the maintainers on how to deploy.
-Add an entry to HISTORY.md, then bump the version in `pyproject.toml`:
+For maintainers. Publishing to PyPI is done by the `Release` workflow, never
+from a laptop. PyPI accepts each version only once.
 
-```console
-$ uv version --bump patch # possible: major / minor / patch
-```
+1. On a branch, set the new version and add an entry to HISTORY.md:
 
-Set the same version in `src/tsplib/__init__.py`, commit, tag and push. Then
-build and upload to PyPI:
+   ```console
+   $ uv version --bump patch  # or minor, major
+   ```
 
-```console
-$ make release
-```
+   Set the same version in `src/tsplib/__init__.py`; a test checks that they
+   match.
+
+2. Open a pull request and merge it once the checks pass.
+3. When the checks on `master` have passed, tag that commit and push the tag:
+
+   ```console
+   $ git switch master && git pull
+   $ git tag v$(uv version --short)
+   $ git push origin v$(uv version --short)
+   ```
+
+4. The workflow publishes to TestPyPI first. Try that package, then approve the
+   `pypi` environment in the workflow run:
+
+   ```console
+   $ pip install --index-url https://test.pypi.org/simple/ \
+       --extra-index-url https://pypi.org/simple/ tsp-core
+   ```
+
+The documentation is published separately, on every push to `master`.

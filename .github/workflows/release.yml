@@ -1,0 +1,73 @@
+name: Release
+
+# Pushing a tag vX.Y.Z publishes that version to TestPyPI and then to PyPI.
+# Both use PyPI trusted publishing, so there are no tokens or secrets.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: '3.14'
+      - name: Check that the tag matches the package version
+        run: |
+          version=$(uv version --short)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match version $version"
+            exit 1
+          fi
+      - run: uv run --locked pytest
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      - name: Install the wheel on its own and run it
+        run: |
+          uv venv /tmp/wheel
+          uv pip install --python /tmp/wheel "$(ls dist/*.whl)[cli]"
+          cd /tmp
+          /tmp/wheel/bin/python -c 'import tsplib'
+          /tmp/wheel/bin/tsplib95 --help
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  testpypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/tsp-core/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true
+
+  pypi:
+    needs: testpypi
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/tsp-core/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@v1.14.3

@@ -1,6 +1,11 @@
 # History
 
-## Unreleased
+## 0.8.2 (2026-12-07)
+
+First release on PyPI as `tsp-core`.
+
+**Breaking:** the import package is now `tsplib` (`import tsplib`, formerly
+`import tsplib95`). The command is still `tsplib95`.
 
 * Fix: a rendered or saved problem can be loaded again (`EOF` is now
   recognised at the very end of the text)
@@ -15,14 +20,12 @@
 * Ship type annotations (`py.typed`); the package passes strict Mypy
 * Move the sources to `src/` and the project to uv
 * Declare support for Python 3.10-3.15 and PyPy 3.10-3.11
-* **Breaking:** the import package is now `tsplib` (`import tsplib`); the
-  command is still `tsplib95`
 * The project is now called `tsp-core` in the README and documentation
 * Documentation moved to Markdown (MyST) with Sphinx's `nature` theme; fixed
   outdated installation steps and usage examples
 * Expanded documentation: guides, format reference, limitations, extending,
   design and citing; README with badges
-* GitHub Actions for checks, tests and publishing the documentation
+* GitHub Actions for checks, tests, releases and publishing the documentation
 
 ## 0.8.1 (2026-12-03)
 

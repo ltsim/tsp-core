@@ -1,5 +1,6 @@
 # tsp-core
 
+[![PyPI](https://img.shields.io/pypi/v/tsp-core?style=flat-square)](https://pypi.org/project/tsp-core/)
 [![CI](https://img.shields.io/github/actions/workflow/status/ltsim/tsp-core/ci.yml?branch=master&label=CI&style=flat-square)](https://github.com/ltsim/tsp-core/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/github/actions/workflow/status/ltsim/tsp-core/docs.yml?branch=master&label=Docs&style=flat-square)](https://ltsim.github.io/tsp-core/)
 [![Python 3.10-3.15](https://img.shields.io/badge/python-3.10--3.15-blue?style=flat-square)](https://github.com/ltsim/tsp-core/blob/master/pyproject.toml)
@@ -33,17 +34,17 @@ program is `tsplib95`.
 
 ## Installation
 
-Python 3.10 or newer, on CPython or PyPy (3.10 and 3.11). tsp-core is not on PyPI; `pip install tsplib95` would
-install the original project instead.
+Python 3.10 or newer, on CPython or PyPy (3.10 and 3.11). Note that `pip install tsplib95` installs the
+original project, not this one.
 
 ```console
-$ pip install git+https://github.com/ltsim/tsp-core
+$ pip install tsp-core
 ```
 
 For the command-line program, add the `cli` extra:
 
 ```console
-$ pip install "tsp-core[cli] @ git+https://github.com/ltsim/tsp-core"
+$ pip install "tsp-core[cli]"
 ```
 
 ## Quickstart
