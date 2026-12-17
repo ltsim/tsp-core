@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.3 (2026-12-17)
 
 * Migrate type checking from `mypy` to strict `ty` (`all = "error"`,
   `error-on-warning = true`), adding `typing-extensions` (`@override`) and

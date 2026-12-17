@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "tsp-core"
-version = "0.8.2"
+version = "0.8.3"
 description = "TSPLIB95 reader/writer: read, write and convert TSPLIB95 problem files"
 readme = "README.md"
 requires-python = ">=3.10"
