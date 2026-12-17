@@ -1,12 +1,13 @@
 # tsp-core
 
-[![PyPI](https://img.shields.io/pypi/v/tsp-core?style=flat-square)](https://pypi.org/project/tsp-core/)
-[![CI](https://img.shields.io/github/actions/workflow/status/ltsim/tsp-core/ci.yml?branch=master&label=CI&style=flat-square)](https://github.com/ltsim/tsp-core/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/github/actions/workflow/status/ltsim/tsp-core/docs.yml?branch=master&label=Docs&style=flat-square)](https://ltsim.github.io/tsp-core/)
-[![Python 3.10-3.15](https://img.shields.io/badge/python-3.10--3.15-blue?style=flat-square)](https://github.com/ltsim/tsp-core/blob/master/pyproject.toml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](https://github.com/ltsim/tsp-core/blob/master/LICENSE.md)
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json&style=flat-square)](https://github.com/astral-sh/ruff)
-[![Checked with mypy: strict](https://img.shields.io/badge/mypy-strict-blue?style=flat-square)](https://mypy-lang.org/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](https://github.com/ltsim/tsp-core/blob/master/LICENSE.md)
+[![PyPI - Version](https://img.shields.io/pypi/v/tsp-core?style=flat-square)](https://pypi.org/project/tsp-core/)
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/tsp-core?style=flat-square)](https://pypi.org/project/tsp-core/)
+[![PyPI - Wheel](https://img.shields.io/pypi/wheel/tsp-core?style=flat-square)](https://pypi.org/project/tsp-core/#files)
+[![PyPI - Downloads](https://img.shields.io/pypi/dm/tsp-core?style=flat-square)](https://pypi.org/project/tsp-core/)
+[![Publish](https://img.shields.io/github/actions/workflow/status/ltsim/tsp-core/release.yml?style=flat-square&logo=pypi&label=Publish)](https://github.com/ltsim/tsp-core/actions/workflows/release.yml)
+[![Testing](https://img.shields.io/github/actions/workflow/status/ltsim/tsp-core/ci.yml?branch=master&style=flat-square&logo=pytest&label=Testing)](https://github.com/ltsim/tsp-core/actions/workflows/ci.yml)
+[![Typed](https://img.shields.io/github/actions/workflow/status/ltsim/tsp-core/typecheck.yml?branch=master&style=flat-square&logo=python&label=Typed)](https://github.com/ltsim/tsp-core/actions/workflows/typecheck.yml)
 
 Read, write and convert TSPLIB95 files in Python.
 
@@ -30,7 +31,7 @@ program is `tsplib95`.
 - Conversion to `networkx.Graph` or `DiGraph`, with coordinates, demands,
   depots and fixed edges
 - Custom fields and problem classes for non-standard files
-- Type annotations (`py.typed`), checked with strict mypy
+- Type annotations (`py.typed`), checked with ty
 
 ## Installation
 
@@ -110,7 +111,10 @@ The project uses [uv](https://docs.astral.sh/uv/):
 
 ```console
 $ uv sync
-$ make lint typecheck test
+$ uv run ruff check src tests
+$ uv run ruff format --check src tests
+$ uv run ty check
+$ uv run pytest
 ```
 
 See [CONTRIBUTING.md](https://github.com/ltsim/tsp-core/blob/master/CONTRIBUTING.md).

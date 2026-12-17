@@ -28,7 +28,9 @@
 
 ## Checklist
 
-- [ ] `make lint` and `make typecheck` pass
-- [ ] `make test` passes, and new behaviour has a test
-- [ ] `make doctest` passes, if documentation or public behaviour changed
-- [ ] `HISTORY.md` has an entry, if users will notice the change
+- [ ] `uv run ruff check src tests` and `uv run ruff format --check src tests` pass
+- [ ] `uv run ty check` passes
+- [ ] `uv run pytest` passes, and new or fixed behaviour has a test
+- [ ] `uv run --group docs sphinx-build -W --keep-going -b doctest docs docs/_build/doctest` passes, if documentation or public behaviour changed
+- [ ] Documentation is updated, if public behaviour changed
+- [ ] `CHANGELOG.md` has an entry, if users will notice the change

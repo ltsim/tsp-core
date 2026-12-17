@@ -9,7 +9,7 @@ You can contribute in many ways:
 
 ### Report Bugs
 
-Report bugs at https://github.com/rhgrant10/tsplib95/issues.
+Report bugs at https://github.com/ltsim/tsp-core/issues (or at the original repository, https://github.com/rhgrant10/tsplib95/issues, for upstream issues).
 
 If you are reporting a bug, please include:
 
@@ -35,7 +35,7 @@ articles, and such.
 
 ### Submit Feedback
 
-The best way to send feedback is to file an issue at https://github.com/rhgrant10/tsplib95/issues.
+The best way to send feedback is to file an issue at https://github.com/ltsim/tsp-core/issues.
 
 If you are proposing a feature:
 
@@ -75,10 +75,11 @@ Ready to contribute? Here's how to set up `tsp-core` for local development.
    tests, including on every supported Python version:
 
    ```console
-   $ make lint
-   $ make typecheck
-   $ make test-all
-   $ make doctest
+   $ uv run ruff check src tests
+   $ uv run ruff format --check src tests
+   $ uv run ty check
+   $ uv run pytest
+   $ uv run --group docs sphinx-build -W --keep-going -b doctest docs docs/_build/doctest
    ```
 
 6. Commit your changes and push your branch to GitHub:
@@ -115,7 +116,7 @@ $ uv run pytest tests/test_models.py
 For maintainers. Publishing to PyPI is done by the `Release` workflow, never
 from a laptop. PyPI accepts each version only once.
 
-1. On a branch, set the new version and add an entry to HISTORY.md:
+1. On a branch, set the new version and add an entry to CHANGELOG.md:
 
    ```console
    $ uv version --bump patch  # or minor, major
