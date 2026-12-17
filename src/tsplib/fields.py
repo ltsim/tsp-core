@@ -6,6 +6,8 @@ import re
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, Generic, TypeVar, cast, overload
 
+from typing_extensions import override
+
 from . import exceptions
 from . import transformers as T
 
@@ -67,6 +69,7 @@ class Field(Generic[_V]):
         self.keyword = keyword
         self.default = default or self.__class__.default
 
+    @override
     def __repr__(self) -> str:
         """Show the class and keyword."""
         return f'<{self.__class__.__qualname__}({self.keyword!r})>'
@@ -156,6 +159,7 @@ class TransformerField(Field[_V]):
     def tf(self, value: T.Transformer[Any] | None) -> None:
         self._tf = value
 
+    @override
     def parse(self, text: str) -> _V:
         """Parse the text into a value using the transformer.
 
@@ -168,6 +172,7 @@ class TransformerField(Field[_V]):
             context = f'{self.__class__.__qualname__}({self.keyword})'
             raise exceptions.ParsingError.wrap(e, context) from e
 
+    @override
     def render(self, value: _V) -> str:
         """Render the value into text using the transformer.
 
@@ -180,6 +185,7 @@ class TransformerField(Field[_V]):
             context = f'{self.__class__.__qualname__}({self.keyword})'
             raise exceptions.RenderingError.wrap(e, context) from e
 
+    @override
     def validate(self, value: _V) -> None:
         """Validate the value using the transformer.
 
@@ -192,6 +198,7 @@ class StringField(TransformerField[str | None]):
     """Simple string field."""
 
     @classmethod
+    @override
     def build_transformer(cls) -> T.Transformer[Any]:
         """Build the transformer for this field."""
         return T.FuncT(func=str)
@@ -203,6 +210,7 @@ class IntegerField(TransformerField[int]):
     default = 0
 
     @classmethod
+    @override
     def build_transformer(cls) -> T.Transformer[Any]:
         """Build the transformer for this field."""
         return T.FuncT(func=int)
@@ -214,6 +222,7 @@ class FloatField(TransformerField[float]):
     default = 0.0
 
     @classmethod
+    @override
     def build_transformer(cls) -> T.Transformer[Any]:
         """Build the transformer for this field."""
         return T.FuncT(func=float)
@@ -225,6 +234,7 @@ class NumberField(TransformerField[float]):
     default = 0
 
     @classmethod
+    @override
     def build_transformer(cls) -> T.Transformer[Any]:
         """Build the transformer for this field."""
         return T.NumberT()
@@ -261,20 +271,24 @@ class IndexedCoordinatesField(TransformerField[dict[int, Sequence[float]]]):
         try:
             return tuple(iter(cast('Iterable[int]', dimensions)))
         except Exception:  # noqa: BLE001 anything not iterable is one value
-            return (cast('int', dimensions),) if dimensions else None
+            return (cast('int', dimensions),) if bool(dimensions) else None
 
     @classmethod
+    @override
     def build_transformer(cls) -> T.Transformer[Any]:
         """Build the transformer for this field."""
         key = T.FuncT(func=int)
         value = T.ListT(value=T.NumberT())
         return T.MapT(key=key, value=value, sep='\n')
 
+    @override
     def validate(self, value: dict[int, Sequence[float]]) -> None:
         """Check that the coordinates have an allowed dimensionality."""
         super().validate(value)
         cards = {len(coord) for coord in value.values()}
-        if self.dimensions and cards not in ({dim} for dim in self.dimensions):
+        if bool(self.dimensions) and cards not in (
+            {dim} for dim in self.dimensions
+        ):
             error = (
                 'all coordinates must have the same dimensionality '
                 f'and it must be one of {self.dimensions}'
@@ -288,6 +302,7 @@ class AdjacencyListField(TransformerField[dict[int, Sequence[int]]]):
     default = dict
 
     @classmethod
+    @override
     def build_transformer(cls) -> T.Transformer[Any]:
         """Build the transformer for this field."""
         return T.MapT(
@@ -304,6 +319,7 @@ class EdgeListField(TransformerField[list[Sequence[int]]]):
     default = list
 
     @classmethod
+    @override
     def build_transformer(cls) -> T.Transformer[Any]:
         """Build the transformer for this field."""
         edge = T.ListT(value=T.FuncT(func=int), size=2)
@@ -316,11 +332,13 @@ class MatrixField(TransformerField[list[Sequence[float]]]):
     default = list
 
     @classmethod
+    @override
     def build_transformer(cls) -> T.Transformer[Any]:
         """Build the transformer for this field."""
         row = T.ListT(value=T.NumberT())
         return T.ListT(value=row, sep='\n')
 
+    @override
     def parse(self, text: str) -> list[Sequence[float]]:
         """Parse the rows, dropping the SOP dimension row."""
         rows = super().parse(text)
@@ -344,6 +362,7 @@ class EdgeDataField(
     default = dict
 
     @classmethod
+    @override
     def build_transformer(cls) -> T.Transformer[Any]:
         """Build the transformer for this field."""
         # The adjacency-list transformer loosely accepts edge-list text (one
@@ -361,6 +380,7 @@ class DepotsField(TransformerField[list[int]]):
     default = list
 
     @classmethod
+    @override
     def build_transformer(cls) -> T.Transformer[Any]:
         """Build the transformer for this field."""
         depot = T.FuncT(func=int)
@@ -373,6 +393,7 @@ class DemandsField(TransformerField[dict[int, int]]):
     default = dict
 
     @classmethod
+    @override
     def build_transformer(cls) -> T.Transformer[Any]:
         """Build the transformer for this field."""
         node = T.FuncT(func=int)
@@ -395,6 +416,7 @@ class ToursField(Field[list[list[int]]]):
             rf'(?:\s+|\b){self.terminal}(?:\b|\s+)'
         )
 
+    @override
     def parse(self, text: str) -> list[list[int]]:
         """Parse the text into a list of tours.
 
@@ -436,18 +458,19 @@ class ToursField(Field[list[list[int]]]):
 
         return tours
 
-    def render(self, tours: list[list[int]]) -> str:
+    @override
+    def render(self, value: list[list[int]]) -> str:
         """Render the tours as text.
 
-        :param list tours: tours to render
+        :param list value: tours to render
         :return: rendered text
         :rtype: str
         """
-        if not tours:
+        if not value:
             return ''
 
         tour_strings: list[str] = []
-        for tour in tours:
+        for tour in value:
             if tour:
                 tour_string = ' '.join(str(i) for i in tour)
                 tour_strings.append(f'{tour_string} -1')

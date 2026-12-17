@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from typing_extensions import override
+
 from . import utils
 
 if TYPE_CHECKING:
@@ -80,6 +82,7 @@ class FullMatrix(Matrix):
     :param int min_index: the minimum index
     """
 
+    @override
     def get_index(self, i: int, j: int) -> int:
         """Return the linear index for the element at (i,j)."""
         return i * self.size + j
@@ -102,6 +105,7 @@ class HalfMatrix(Matrix):
             """Map (i,j) onto the stored triangle; defined by subclasses."""
             ...
 
+    @override
     def value_at(self, i: int, j: int) -> float:
         """Get the element at row *i* and column *j*."""
         if i == j and not self.has_diagonal:
@@ -120,6 +124,7 @@ class UpperDiagRow(HalfMatrix):
 
     has_diagonal = True
 
+    @override
     def _fix_indices(self, i: int, j: int) -> tuple[int, int]:
         """Map (i,j) onto the stored upper triangle."""
         i, j = (j, i) if i > j else (i, j)
@@ -127,6 +132,7 @@ class UpperDiagRow(HalfMatrix):
             j -= 1
         return i, j
 
+    @override
     def get_index(self, i: int, j: int) -> int:
         """Return the linear index for the element at (i,j)."""
         n = self.size - int(not self.has_diagonal)
@@ -143,6 +149,7 @@ class LowerDiagRow(HalfMatrix):
 
     has_diagonal = True
 
+    @override
     def _fix_indices(self, i: int, j: int) -> tuple[int, int]:
         """Map (i,j) onto the stored lower triangle."""
         i, j = (j, i) if i < j else (i, j)
@@ -150,6 +157,7 @@ class LowerDiagRow(HalfMatrix):
             i -= 1
         return i, j
 
+    @override
     def get_index(self, i: int, j: int) -> int:
         """Return the linear index for the element at (i,j)."""
         return utils.integer_sum(i) + j

@@ -16,8 +16,9 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
-      - run: make lint
-      - run: make typecheck
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run ty check
 
   test:
     runs-on: ubuntu-latest

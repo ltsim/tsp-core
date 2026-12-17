@@ -9,6 +9,7 @@ import re
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 import networkx as nx
+from typing_extensions import override
 
 from . import distances, matrix, utils
 from . import fields as F
@@ -183,6 +184,7 @@ class Problem(metaclass=FileMeta):
         """
         return cls.parse(fp.read(), **options)
 
+    @override
     def __str__(self) -> str:
         """Return the problem in TSPLIB format."""
         return self.render()
@@ -360,8 +362,6 @@ class StandardProblem(Problem):
     ) -> None:
         """Set the data, then build the weight function."""
         super().__init__(**data)
-        # replaced by the special setter on the next line
-        self._wfunc = None  # type: ignore[assignment]
         self.special = special
 
     @property

@@ -69,7 +69,7 @@ def integer_sum(n: int, m: int | None = None) -> int:
     With no ``m``, return the sum of integers from 1 to ``n``.
     """
     s = _int_sum(n)
-    if m:
+    if m is not None:
         s -= _int_sum(m)
     return s
 

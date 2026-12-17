@@ -98,9 +98,6 @@ ENV/
 # mkdocs documentation
 /site
 
-# mypy
-.mypy_cache/
-
 # custom
 cpp-src/
 .vscode/

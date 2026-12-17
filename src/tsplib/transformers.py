@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Generic, TypeVar, cast
 
+from typing_extensions import override
+
 from . import bisep, exceptions, utils
 
 if TYPE_CHECKING:
@@ -69,8 +71,8 @@ class FuncT(Transformer[_V]):
         super().__init__()
         self.func = func
 
+    @override
     def parse(self, text: str) -> _V:
-        """Parse the text with the wrapped parsing function."""
         try:
             return self.func(text)
         except Exception as e:
@@ -82,6 +84,7 @@ class FuncT(Transformer[_V]):
 class NumberT(Transformer[float]):
     """Transformer for any number, int or float."""
 
+    @override
     def parse(self, text: str) -> float:
         """Parse the text as an int, falling back to a float."""
         try:
@@ -126,6 +129,7 @@ class ContainerT(Transformer[Any]):
         self.size = size
         self.filter_empty = filter_empty
 
+    @override
     def parse(self, text: str) -> Any:  # noqa: C901 keeps error order
         """Parse the text into a container of items.
 
@@ -136,7 +140,7 @@ class ContainerT(Transformer[Any]):
         text = text.strip()
 
         # if we have a terminal, make sure it's there and remove it
-        if self.terminal:
+        if bool(self.terminal):
             if not text.endswith(self.terminal) and self.terminal_required:
                 msg = (
                     f'must end with {self.terminal}, '
@@ -188,25 +192,26 @@ class ContainerT(Transformer[Any]):
             raise exceptions.ParsingError(error)
 
         # if the size is specified, make sure its right
-        if self.size and len(items) != self.size:
+        if bool(self.size) and len(items) != self.size:
             error = f'expected {self.size} items, found {len(items)}'
             raise exceptions.ParsingError(error)
 
         # finally, pack the items into a container and return it
         return self.pack(items)
 
-    def render(self, container: Any) -> str:
+    @override
+    def render(self, value: Any) -> str:
         """Render the container into text.
 
-        :param container: container to render
+        :param value: container to render
         :return: text
         """
         # unpack the items from the container and render them
-        items = self.unpack(container)
+        items = self.unpack(value)
         rendered = [self.render_item(i) for i in items]
 
         # if there is a terminal, append it
-        if self.terminal:
+        if bool(self.terminal):
             rendered.append(self.terminal)
 
         # return the rendered items joined together
@@ -267,10 +272,12 @@ class ContainerT(Transformer[Any]):
 class ListT(ContainerT):
     """Transformer for a list of items."""
 
+    @override
     def pack(self, items: list[Any]) -> list[Any]:
         """Pack the items into a list."""
         return list(items)
 
+    @override
     def unpack(self, container: Any) -> list[Any]:
         """Unpack the items from a list."""
         return list(container)
@@ -296,6 +303,7 @@ class MapT(ContainerT):
         self.key_tf: Transformer[Any] = key or Transformer()
         self.kv_sep = bisep.from_value(kv_sep)
 
+    @override
     def parse_item(self, text: str) -> tuple[Any, Any]:
         """Parse the text into a key and value pair."""
         # split the text into a key and value
@@ -308,6 +316,7 @@ class MapT(ContainerT):
         # parse each and return a parsed key-value tuple
         return self.parse_key(key), self.parse_value(value)
 
+    @override
     def render_item(self, item: Any) -> str:
         """Render the key-value pair into text."""
         # render the key and value
@@ -352,10 +361,12 @@ class MapT(ContainerT):
         """
         return self.child_tf.render(value)
 
+    @override
     def pack(self, items: list[Any]) -> dict[Any, Any]:
         """Pack the key-value pairs into a dict."""
         return dict(items)
 
+    @override
     def unpack(self, container: Any) -> Any:
         """Unpack the key-value pairs from a mapping."""
         return container.items()
@@ -369,6 +380,7 @@ class UnionT(Transformer[Any]):
         super().__init__(**kwargs)
         self.transformers = tfs
 
+    @override
     def parse(self, text: str) -> Any:
         """Parse the text with the first transformer that can parse it."""
         errors: list[str] = []
@@ -385,6 +397,7 @@ class UnionT(Transformer[Any]):
         )
         raise exceptions.ParsingError(msg)
 
+    @override
     def render(self, value: Any) -> str:
         """Render the value with the first transformer that can render it."""
         errors: list[str] = []

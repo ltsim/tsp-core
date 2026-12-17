@@ -36,6 +36,7 @@ classifiers = [
 dependencies = [
     "networkx>=3.0",
     "deprecated>=1.2",
+    "typing-extensions>=4.16.0",
 ]
 
 [project.optional-dependencies]
@@ -47,14 +48,14 @@ tsplib95 = "tsplib.cli:cli"
 [project.urls]
 Homepage = "https://github.com/ltsim/tsp-core"
 Documentation = "https://ltsim.github.io/tsp-core/"
-Changelog = "https://github.com/ltsim/tsp-core/blob/master/HISTORY.md"
+Changelog = "https://github.com/ltsim/tsp-core/blob/master/CHANGELOG.md"
 Original = "https://github.com/rhgrant10/tsplib95"
 
 [tool.uv.build-backend]
 module-name = "tsplib"
 source-include = [
     "CONTRIBUTING.md",
-    "HISTORY.md",
+    "CHANGELOG.md",
     "docs/**",
     "tests/**",
 ]
@@ -66,7 +67,7 @@ testpaths = ["tests"]
 [dependency-groups]
 # only what the tests need: the dev tools do not all build on PyPy
 test = [
-    # same as the cli extra, so that tests and mypy see cli.py's imports
+    # same as the cli extra, so that tests and ty see cli.py's imports
     "click>=8.0",
     "tabulate>=0.9",
     "pytest>=8",
@@ -74,8 +75,8 @@ test = [
 dev = [
     { include-group = "test" },
     "coverage>=7",
-    "mypy==2.4.1",
     "ruff==0.17.6",
+    "ty==1.5.0",
     "types-Deprecated",
     "types-networkx",
     "types-tabulate",
@@ -85,17 +86,17 @@ docs = [
     "sphinx>=7",
 ]
 
-[tool.mypy]
-python_version = "3.10"
-files = ["src/tsplib"]
-mypy_path = "src"
-strict = true
-warn_unreachable = true
-enable_error_code = [
-    "ignore-without-code",
-    "redundant-expr",
-    "truthy-bool",
-]
+[tool.ty.environment]
+python-version = "3.10"
+
+[tool.ty.src]
+include = ["src/tsplib"]
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.ty.rules]
+all = "error"
 
 [tool.ruff]
 target-version = "py310"
