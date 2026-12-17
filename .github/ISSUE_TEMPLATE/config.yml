@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://ltsim.github.io/tsp-core/
+    about: Guides, the TSPLIB95 format reference, and API documentation.
+  - name: Contributing guide
+    url: https://github.com/ltsim/tsp-core/blob/master/CONTRIBUTING.md
+    about: Development setup and pull request guidelines.
