@@ -1,4 +1,17 @@
-# History
+# Changelog
+
+## Unreleased
+
+* Migrate type checking from `mypy` to strict `ty` (`all = "error"`,
+  `error-on-warning = true`), adding `typing-extensions` (`@override`) and
+  explicit `None`/`bool` checks
+* Remove the root `Makefile`; run lint, typecheck, test, and docs commands
+  directly via `uv run`
+* Add a dedicated `Typecheck` GitHub Actions workflow and update README badges
+  (PyPI wheel, monthly downloads, types, and `ty` workflow status)
+* Update `CONTRIBUTING.md` bug-reporting and feedback links to point to
+  `ltsim/tsp-core` (and upstream `tsplib95` for original issues)
+* Rename `HISTORY.md` to `CHANGELOG.md`
 
 ## 0.8.2 (2026-12-07)
 
